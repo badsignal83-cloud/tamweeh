@@ -239,7 +239,7 @@ button.hrow{cursor:pointer}
 <div id="app" dir="rtl" lang="ar"></div>
 
 <script>
-const APP_VERSION = 61;
+const APP_VERSION = 62;
 const MAX_PLAYERS = 12;
 const BANK = [
   // لغة وأدب
@@ -1299,7 +1299,7 @@ const HELP={
     <h3>الأدوار</h3><table class="stbl"><tr><th>الدور</th><th>قدرته</th></tr>
     <tr><td>🔪 المافيا</td><td>يعرفون بعضهم، ويتفقون كل ليلة على قتل لاعب. عددهم: 1 مع 5–6 لاعبين، و2 مع 7–9، و3 مع 10–12.</td></tr>
     <tr><td>🛡️ الحامي</td><td>كل ليلة يحمي لاعباً من القتل، ولو نفسه، ولو نفس اللاعب كل ليلة. <b>إذا مات</b> (بالليل أو بالإعدام أو بالقنّاص) تنتقل مهمته سراً إلى مواطن حي عشوائي، فيضل في المدينة حامٍ ما دام فيها مواطن.</td></tr>
-    <tr><td>🎯 القنّاص</td><td>يظهر مع 6 لاعبين أو أكثر. من المدينة، ومعه طلقة واحدة طوال اللعبة يستخدمها في النهار لقتل أي لاعب، ويُكشف عندها أنه القنّاص.</td></tr>
+    <tr><td>🎯 القنّاص</td><td>يظهر مع 6 لاعبين أو أكثر. من المدينة، ومعه طلقة واحدة طوال اللعبة يستخدمها في النهار لقتل أي لاعب. الكل يعرف إن في طلقة قنّاص صارت، لكن <b>ما حدا بيعرف مين القنّاص</b>، إلا إذا مات وانكشف دوره.</td></tr>
     <tr><td>👤 مواطن</td><td>لا قدرة خاصة: النقاش والتصويت.</td></tr></table>
     <h3>سير اللعبة</h3><ol class="rules">
     <li><b>الدور:</b> كل لاعب يرى دوره سراً على جواله ويضغط «فهمت دوري».</li>
@@ -2443,7 +2443,7 @@ function mafiaStep(H,now){
   if((H.phase==="day"||H.phase==="vote")&&!H.snUsed) H.players.forEach((pl,i)=>{
     if(H.snUsed||H.roles[i]!=="S"||!H.alive[i]) return; const a=act(i);
     if(a&&a.k==="shoot"&&Number.isInteger(a.t)&&a.t!==i&&H.alive[a.t]){ H.snUsed=1; H.snBy=i; H.ev=[];
-      mKill(H,a.t,`🎯 القنّاص <b>${esc(mName(H,i))}</b> أطلق طلقته وقتل`); delete H.votes[a.t];
+      mKill(H,a.t,`🎯 دوّت طلقة قنّاص! والقنّاص ما زال مجهولاً. قُتل`); delete H.votes[a.t];
       if(H.cands) H.cands=H.cands.filter(c=>c!==a.t);
       if(!mWin(H)) H.step++; }
   });
@@ -2495,7 +2495,7 @@ function mafiaG(){
   const H=HS,n=H.players.length;
   const g={md:"mafia",ph:H.phase,r:H.step||0,day:H.day||0,pl:H.players.map(p=>p.n),pp:H.players.map(p=>p.p),sc:H.players.map(()=>0)};
   if(H.phase==="lobby"){ g.dur=H.dur; return g; }
-  g.al=H.alive.slice(); g.dr=H.players.map((_,i)=>H.alive[i]?"":H.roles[i]); g.ev=H.ev||[]; g.sn=H.snUsed?1:0; g.snb=H.snBy;
+  g.al=H.alive.slice(); g.dr=H.players.map((_,i)=>H.alive[i]?"":H.roles[i]); g.ev=H.ev||[]; g.sn=H.snUsed?1:0; // لا ننشر من هو القنّاص: يبقى مجهولاً بعد طلقته
   g.mc=mafiaCount(n); g.hasS=n>=M_SNIPER?1:0; if(H.vlog&&H.vlog.length&&(H.phase==="verdict"||H.phase==="final"||H.phase==="vote")) g.vl=H.vlog;
   if(H.phase==="role") g.rd=Object.keys(H.ready).map(Number);
   if(H.phase==="night") g.nd=H.players.map((_,i)=>i).filter(i=>H.alive[i]&&((H.roles[i]==="M"&&H.kills[i]!=null)||(H.roles[i]==="P"&&H.prot!=null))).length;
@@ -2537,7 +2537,7 @@ function mafiaView(g,me,leave){
   const inhB0=O.priv&&O.priv.inh&&O.priv.role==="P"&&me>=0&&g.al&&g.al[me]&&g.ph!=="final"?`<div class="notice">🛡️ مات الحامي، وانتقلت مهمته <b>إليك</b>! صرت أنت الحامي، ولا أحد يعرف. ستحمي من الليلة القادمة.</div>`:"";
   const roleCard=role?`<div class="mrole"><span>${MROLE[role].e}</span><div><b>${MROLE[role].n}</b><small>${MROLE[role].d}</small></div></div>`:"";
   const sniper=role==="S"&&alive&&!g.sn&&(g.ph==="day"||g.ph==="vote");
-  const snHTML=!sniper?"":O.snArm?`<section class="card"><div class="eyebrow">🎯 اختر هدف طلقتك (مرة واحدة)</div>${mTargets(g,me,g.pl.map((_,i)=>i).filter(i=>g.al[i]&&i!==me),"mshoot",null)}<button class="btn ghost small" data-o="msncancel">إلغاء</button></section>`
+  const snHTML=!sniper?(role==="S"&&alive&&g.sn&&(g.ph==="day"||g.ph==="vote")?`<div class="muted" style="text-align:center">🎯 استخدمت طلقتك، وما حدا بيعرف إنك القنّاص.</div>`:""):O.snArm?`<section class="card"><div class="eyebrow">🎯 اختر هدف طلقتك (مرة واحدة)</div>${mTargets(g,me,g.pl.map((_,i)=>i).filter(i=>g.al[i]&&i!==me),"mshoot",null)}<button class="btn ghost small" data-o="msncancel">إلغاء</button></section>`
     :`<button class="btn ghost" data-o="msnarm">🎯 استخدم طلقة القنّاص</button>`;
   if(me<0&&g.ph!=="final") return `<section class="card"><div class="muted">أنت تشاهد هذه اللعبة فقط لأنك دخلت بعد بدايتها.</div>${mPlayersHTML(g,-1,null)}</section>${leave}`;
   if(!P&&g.ph!=="final") return waitCard("جارٍ استلام دورك السري…");
