@@ -239,7 +239,7 @@ button.hrow{cursor:pointer}
 <div id="app" dir="rtl" lang="ar"></div>
 
 <script>
-const APP_VERSION = 62;
+const APP_VERSION = 63;
 const MAX_PLAYERS = 12;
 const BANK = [
   // لغة وأدب
@@ -1304,7 +1304,7 @@ const HELP={
     <h3>سير اللعبة</h3><ol class="rules">
     <li><b>الدور:</b> كل لاعب يرى دوره سراً على جواله ويضغط «فهمت دوري».</li>
     <li><b>النهار الأول — النقاش:</b> اللعبة تبدأ بالنهار. وقت محدد (3 إلى 15 دقيقة)، والمضيف يستطيع إضافة دقائق أو بدء التصويت مبكراً.</li>
-    <li><b>التصويت:</b> علني، كل حي يصوّت على من يُعدَم، ويمكنه تغيير صوته حتى يصوّت الجميع. صاحب أكثر الأصوات يُعدم ويُكشف دوره. التعادل يعيد التصويت بين المتعادلين فقط، وإن تعادلوا مرة ثانية لا يُعدم أحد. وفي صفحة النتيجة تبقى الأصوات ظاهرة: مين صوّت على مين، في الجولتين إن صار تعادل.</li>
+    <li><b>التصويت:</b> علني، كل حي يصوّت على من يُعدَم بضغطة وحدة، و<b>صوته نهائي</b> ما بيتغيّر. صاحب أكثر الأصوات يُعدم ويُكشف دوره. التعادل يعيد التصويت بين المتعادلين فقط، وإن تعادلوا مرة ثانية لا يُعدم أحد. وفي صفحة النتيجة تبقى الأصوات ظاهرة: مين صوّت على مين، في الجولتين إن صار تعادل.</li>
     <li><b>الليل:</b> المافيا تختار ضحية (إذا اختلفوا يُختار الأكثر، وعند التعادل بالقرعة)، والحامي يختار من يحمي. البقية يضغطون «أنا نائم» حتى لا يُعرف من يتحرك.</li>
     <li><b>الصباح:</b> يُعلن من قُتل ويُكشف دوره، أو أنه لم يمت أحد إذا أنقذه الحامي.</li>
     <li>ثم نقاش وتصويت، ثم ليل جديد، وهكذا.</li></ol>
@@ -2458,7 +2458,7 @@ function mafiaStep(H,now){
   }
   else if(H.phase==="day"){ if(H.deadline&&now>H.deadline) mVote(H); }
   else if(H.phase==="vote"){
-    H.players.forEach((_,i)=>{ if(!H.alive[i]) return; const a=act(i); if(a&&a.k==="vote"&&Number.isInteger(a.t)&&H.cands.includes(a.t)&&a.t!==i) H.votes[i]=a.t; });
+    H.players.forEach((_,i)=>{ if(!H.alive[i]) return; const a=act(i); if(H.votes[i]==null&&a&&a.k==="vote"&&Number.isInteger(a.t)&&H.cands.includes(a.t)&&a.t!==i) H.votes[i]=a.t; }); // الصوت نهائي: أول صوت فقط
     const voters=H.players.map((_,i)=>i).filter(i=>H.alive[i]&&!(H.cands.length===1&&H.cands[0]===i));
     if(voters.length&&voters.every(i=>H.votes[i]!=null)) mTally(H);
   }
@@ -2569,12 +2569,12 @@ function mafiaView(g,me,leave){
   if(g.ph==="vote"){
     const voters=g.pl.map((_,i)=>i).filter(i=>g.al[i]), done=voters.filter(i=>g.vt[i]>=0).length;
     const mine=g.vt[me]>=0?g.vt[me]:sent("vote");
-    const canVote=alive&&!(g.cd.length===1&&g.cd[0]===me);
+    const voted=mine!=null&&mine>=0, canVote=alive&&!voted&&!(g.cd.length===1&&g.cd[0]===me);
     const list=g.cd.map(i=>{const by=g.vt.map((t,v)=>t===i?v:-1).filter(v=>v>=0);
       return canVote&&i!==me?`<button class="opt${mine===i?" mine":""}" data-o="mvoteto" data-t="${i}"><span class="ot">${esc(g.pl[i])}</span><span class="by">${by.length?by.map(v=>esc(g.pl[v])).join("، "):"—"}</span></button>`
         :`<div class="opt rv"><span class="ot">${esc(g.pl[i])}${i===me?" (أنت)":""}</span><span class="by">${by.length?by.map(v=>esc(g.pl[v])).join("، "):"—"}</span></div>`;}).join("");
     return `${deadBanner}${inhB0}<section class="card"><div class="eyebrow">${g.rv?"التصويت الثاني (بين المتعادلين)":"التصويت"} — من تُعدم المدينة؟</div>${ev}
-      <div class="muted">التصويت علني، وتستطيع تغيير صوتك حتى يصوّت الجميع. (${done} من ${voters.length} صوّتوا)</div><div class="ogrid">${list}</div></section>
+      <div class="muted">${voted?`✅ صوّتت على <b>${esc(g.pl[mine])}</b>، وصوتك نهائي.`:alive?"التصويت علني ونهائي: ضغطة وحدة وما بتقدر تغيّر صوتك.":""} (${done} من ${voters.length} صوّتوا)</div><div class="ogrid">${list}</div></section>
       ${snHTML}${host?`<button class="btn ghost small" data-o="mendvote">أنهِ التصويت الآن</button>`:""}`;
   }
   if(g.ph==="verdict") return `${deadBanner}${inhB0}<section class="card"><div class="eyebrow">نتيجة التصويت</div>${ev}</section>${mVotesLog(g)}<section class="card">${mPlayersHTML(g,me,P)}</section>
@@ -2595,7 +2595,7 @@ function mafiaClick(a,t){
   else if(a==="msleep") mAct("sleep");
   else if(a==="mkill") mAct("kill",T);
   else if(a==="mprot") mAct("prot",T);
-  else if(a==="mvoteto") mAct("vote",T);
+  else if(a==="mvoteto"){ const g=O.g; if(!(g&&g.vt&&g.vt[myIdx()]>=0)&&!(O.mySent&&O.mySent.r===g.r&&O.mySent.k==="vote")) mAct("vote",T); }
   else if(a==="msnarm"){O.snArm=true;render();}
   else if(a==="msncancel"){O.snArm=false;render();}
   else if(a==="mshoot"){ if(O.snPick!==T){O.snPick=T;t.querySelector(".ot").textContent+=" — اضغط مرة ثانية للتأكيد";return true;} O.snArm=false;O.snPick=null;mAct("shoot",T); }
