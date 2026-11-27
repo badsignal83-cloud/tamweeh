@@ -229,6 +229,49 @@ button.hrow{cursor:pointer}
 .gtile small{color:var(--muted);font-size:.85rem;line-height:1.5}
 @media(hover:hover){.gtile:hover{border-color:var(--saffron)}}
 .gtile:active{transform:scale(.98)}
+
+.msus,.mshot,.msafe{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:34px 18px}
+.msus h1,.mshot h1,.msafe h1{margin:0}
+.mbig{font-size:4.2rem;line-height:1;animation:mbeat .9s ease-in-out infinite}
+@keyframes mbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.msus{border:2px solid var(--saffron)}
+.msus h1{color:var(--saffron);font-size:2rem}.msus.night h1{color:var(--sky)}.msus div{color:var(--paper);font-size:1.05rem}
+.msus.night{border-color:var(--sky)}
+.mdots{display:flex;gap:8px}.mdots span{width:10px;height:10px;border-radius:50%;background:var(--saffron);animation:mdot 1.2s infinite}
+.mdots span:nth-child(2){animation-delay:.2s}.mdots span:nth-child(3){animation-delay:.4s}
+@keyframes mdot{0%,100%{opacity:.2}50%{opacity:1}}
+.mshot{background:#b3122e;color:#fff;border-color:#ff5470;animation:mflash .35s steps(2) 8}
+.mshot h1{color:#fff;font-size:2.2rem}
+@keyframes mflash{0%{background:#b3122e}100%{background:#5a0716}}
+.msafe{border:2px solid var(--mint)}
+.notice.mwin{border-color:var(--mint);color:var(--mint)}
+
+.notice.mveto{animation:mflash2 .4s steps(2) 6;border-color:#ff5470}
+@keyframes mflash2{0%{background:rgba(224,69,94,.35)}100%{background:transparent}}
+
+.msecret{border:2px dashed var(--pom)}
+
+.mcfab{position:fixed;left:16px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;border:2px solid var(--saffron);background:var(--ink-2);font-size:1.6rem;box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:pointer}
+.mcbadge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--pom);color:#fff;font-size:.75rem;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.mcpanel{position:fixed;left:0;right:0;bottom:0;z-index:50;height:72vh;max-width:560px;margin:0 auto;background:var(--ink-2);border:2px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;display:flex;flex-direction:column;box-shadow:0 -10px 30px rgba(0,0,0,.5)}
+.mchead{display:flex;gap:6px;padding:10px;border-bottom:1px solid var(--line);align-items:center}
+.mctab{font:inherit;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.mctab.on{color:var(--ink);background:var(--saffron);border-color:var(--saffron);font-weight:700}
+.mcx{margin-inline-start:auto;font:inherit;background:transparent;border:0;color:var(--paper);font-size:1.2rem;cursor:pointer;padding:4px 10px}
+.mcbody{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.mcm{align-self:flex-start;max-width:82%;background:var(--ink);border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.mcm b{font-size:.75rem;color:var(--saffron)}.mcm span{overflow-wrap:anywhere}
+.mcm.mine{align-self:flex-end;background:rgba(232,183,74,.16)}
+.mcsys{align-self:center;text-align:center;font-size:.85rem;color:var(--muted);background:rgba(255,255,255,.04);border-radius:10px;padding:6px 10px;max-width:92%}
+.mcsys.acc{color:var(--paper);border:1px solid var(--line)}
+.mcempty{text-align:center;margin:auto}
+.mcin{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.mcin input{flex:1}
+.mclock{text-align:center;padding:12px;border-top:1px solid var(--line)}
+.mctoast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;background:var(--ink-2);border:2px solid var(--saffron);border-radius:14px;padding:10px 16px;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:90vw;animation:mctin .25s ease-out}
+@keyframes mctin{from{transform:translate(-50%,-20px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.mcb{margin-inline-start:6px;font-size:.78rem;color:var(--saffron)}
+.mcacc{justify-content:center}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -239,7 +282,7 @@ button.hrow{cursor:pointer}
 <div id="app" dir="rtl" lang="ar"></div>
 
 <script>
-const APP_VERSION = 63;
+const APP_VERSION = 70;
 const MAX_PLAYERS = 12;
 const BANK = [
   // لغة وأدب
@@ -1001,7 +1044,7 @@ function modeChipsHTML(online){
 }
 const RULES={
   tmw:`<li>في كل جولة يختار لاعب فئة السؤال بالتناوب.</li><li>يظهر سؤال غريب، ويكتب كل لاعب إجابة مزيفة مقنعة دون أن يراها أحد.</li><li>تُخلط الإجابات المزيفة مع الصحيحة، ويختار كل لاعب ما يظنه الحقيقة.</li><li>نقطتان لمن يكشف الحقيقة، ونقطة لك عن كل لاعب يقع في كذبتك.</li>`,
-  mafia:`<li>كل لاعب يستلم دوراً سرياً على جواله: مافيا، أو الحامي، أو القنّاص (مع 6 لاعبين أو أكثر)، أو مواطن.</li><li>تبدأ اللعبة بالنهار: نقاش ثم تصويت، وبعدها أول ليل. في الليل تختار المافيا ضحية، والحامي يحمي لاعباً (ولو نفسه). إذا مات الحامي تنتقل مهمته سراً لأحد المواطنين.</li><li>في النهار نقاش ثم تصويت علني لإعدام مشتبه، والتعادل يعيد التصويت بين المتعادلين مرة واحدة. بعد التصويت تظهر صفحة فيها مين صوّت على مين.</li><li>يُكشف دور كل من يموت، والأموات يتفرجون ويرون كل الأدوار.</li><li>تفوز المدينة بإخراج كل المافيا، وتفوز المافيا إذا صار عددها مثل عدد البقية.</li>`,
+  mafia:`<li>كل لاعب يستلم دوراً سرياً على جواله: مافيا، أو الحامي، أو القنّاص (مع 6 لاعبين أو أكثر)، أو مواطن.</li><li>زر 💬 فيه شات سري للمافيا، وإذا كنتوا متفرقين فيه شات للمدينة واتهامات سريعة.</li><li>المافيا عندها <b>🚫 إلغاء صوت</b> مواطن مرة وحدة باللعبة أثناء التصويت، ويُعلن للكل. وبالليل الكل بيختار من جواله، عشان ما حدا ينكشف من لمس جواله.</li><li>تبدأ اللعبة بالنهار: نقاش ثم تصويت، وبعدها أول ليل. إذا أعدمت المدينة واحداً من المافيا، تكون الليلة التالية <b>آمنة</b> بلا اغتيال. في الليل تختار المافيا ضحية، والحامي يحمي لاعباً (ولو نفسه). إذا مات الحامي تنتقل مهمته سراً لأحد المواطنين.</li><li>في النهار نقاش ثم تصويت علني لإعدام مشتبه، والتعادل يعيد التصويت بين المتعادلين مرة واحدة. بعد التصويت تظهر صفحة فيها مين صوّت على مين.</li><li>يُكشف دور كل من يموت، والأموات يتفرجون ويرون كل الأدوار.</li><li>تفوز المدينة بإخراج كل المافيا، وتفوز المافيا إذا صار عددها مثل عدد البقية.</li>`,
   hrf:`<li>تظهر عجلة الحرف، وكل لاعب يكتب: اسم ولد، اسم بنت، جماد، نبات، حيوان، بلد، و«خانة مفاجأة» تتغير كل جولة، كلها تبدأ بالحرف.</li><li>الإجابة الصحيحة التي لم يكتبها غيرك <b>10</b>، والمكررة <b>5</b> لكل واحد، وإذا كنت الوحيد الذي أجاب في خانة <b>20</b>.</li><li>«✋ ستوب!» يوقف الكتابة عند الجميع بعد 10 ثوانٍ، وصاحبه يأخذ +5 إن كانت كل إجاباته صحيحة.</li><li>جولة ذهبية واحدة في كل لعبة تتضاعف فيها كل النقاط.</li>`,
   brr:`<li>كل اللاعبين يعرفون «الكلمة» (كلمة سرية من فئة) إلا واحداً لا يعرفها: <b>الضايع</b>.</li><li>تسألون بعضكم بالدور سؤالاً عن الكلمة دون ذكرها، والضايع يحاول يمشي معكم.</li><li>تصويت سري: مين الضايع؟ كل من صوّت عليه <b>+2</b>، وإذا ما انكشف بياخذ <b>+3</b>.</li><li>بعدها يخمّن هو الكلمة من 8 خيارات، وإذا عرفها <b>+3</b>.</li><li><b>🤫 عرفتها!</b> الضايع بيقدر يوقف الأسئلة ويخمّن مبكراً: صح <b>+5</b>، وخطأ ينكشف وكل البقية <b>+2</b>.</li><li><b>☝️ اتهام مبكر:</b> لكل لاعب اتهام واحد في اللعبة يبدأ به التصويت فوراً: صاب <b>+3</b>، أخطأ <b>−2</b>.</li>`,
   bet:`<li>سؤال جوابه رقم، وكل لاعب يكتب تقديره سراً.</li><li>تُرتَّب التقديرات من الأصغر للأكبر، ومعها خانة «أصغر من الكل».</li><li>كل لاعب يراهن على الخانة التي يظنها <b>الأقرب للجواب دون أن تتجاوزه</b>، ويمكنه زيادة رهانه من نقاطه.</li><li>الخانة الرابحة تدفع حسب مضاعفها (من ×2 في الوسط إلى ×4 في الأطراف و«أصغر من الكل»)، والرهان الإضافي يُخسر إن أخطأت، وصاحب التقدير الرابح يأخذ 3 نقاط.</li>`};
@@ -1025,7 +1068,9 @@ try{const saved=JSON.parse(localStorage.getItem("tamweeh-setup")||"null");if(sav
 
 const app=document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+// عشوائية أقوى: مولّد التشفير في المتصفح بدل Math.random عند توفره
+const rnd=()=>{ try{ const a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]/4294967296; }catch(e){ return Math.random(); } };
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const SYN_GROUPS=[["اسد", "ليث", "ضرغام", "غضنفر", "هزبر"], ["سيف", "حسام", "صارم", "مهند", "بتار"], ["حرب", "قتال", "معركه", "وغي"], ["ظلام", "ظلمه", "عتمه", "دجي"], ["جمل", "بعير"], ["حصان", "فرس", "جواد"], ["مطر", "غيث"], ["قلب", "فءاد"], ["دماغ", "مخ"], ["دقيق", "طحين"], ["ممحاه", "مساحه", "استيكه"], ["كتكوت", "صوص"], ["جليد", "ثلج"], ["دلفين", "دولفين"], ["خفاش", "وطواط"], ["بازلاء", "بسله", "بزاليا"], ["كليه", "كلي"], ["اسنان", "اضراس"], ["مسافر", "رحاله"], ["زرقاء", "ازرق"]];
 const SYN_CANON={};SYN_GROUPS.forEach(g=>g.forEach(w=>SYN_CANON[w]=g[0]));
 // الأرقام: نوحّد الأرقام العربية (٠١٢) والإنجليزية (012) والأعداد المكتوبة بالحروف (أربع، اثنا عشر)
@@ -1308,6 +1353,18 @@ const HELP={
     <li><b>الليل:</b> المافيا تختار ضحية (إذا اختلفوا يُختار الأكثر، وعند التعادل بالقرعة)، والحامي يختار من يحمي. البقية يضغطون «أنا نائم» حتى لا يُعرف من يتحرك.</li>
     <li><b>الصباح:</b> يُعلن من قُتل ويُكشف دوره، أو أنه لم يمت أحد إذا أنقذه الحامي.</li>
     <li>ثم نقاش وتصويت، ثم ليل جديد، وهكذا.</li></ol>
+    <h3>🚫 إلغاء الصوت (للمافيا)</h3><p>مرة وحدة باللعبة كلها، أثناء أي تصويت، تقدر المافيا تلغي صوت مواطن (حتى لو صوّت). لازم يتفقوا: كل واحد يختار على جواله ويشوف اختيار زملائه، ويتنفّذ لما يختار الكل نفس الشخص (ومع 3 مافيا أو أكثر تكفي الأغلبية). إذا اختلفوا ما بيصير شي وبتضل الميزة معهم: صوته ما بينحسب بهالجولة، ويطلع للكل «المافيا ألغت صوت فلان» مع اهتزاز، بدون ما يبيّن مين ضغط. وبعد ما يصوّت آخر واحد، النتيجة بتتأخر ثوانٍ قليلة بدون عدّاد، فرصة أخيرة للمافيا. إذا انعاد التصويت بسبب تعادل، صاحب الصوت الملغى بيصوّت عادي.</p>
+    <h3>🌙 الكل بيختار بالليل</h3><p>عشان لمس الجوال ما يفضح المافيا والحامي، كل اللاعبين بيختاروا بالليل: المواطن والقنّاص بيختاروا «مين بتشك فيه»، وهاد اختيار سري.</p>
+    <ul class="rules"><li><b>🔍 حدس الليل:</b> بالصباح بيطلع للكل إعلان عام بالنسبة، مثلاً «60% من المواطنين فهمانين و40% شوالات»: يعني كم من شكوك الليل وقعت على مافيا. بدون أسماء ولا تفاصيل. وإذا كانت النسبة أقل من 20% أو أكثر من 80%، ما بتنعلن، وبتطلع بدلها «الصورة مش واضحة الليلة»، عشان ما تفضح حدا. أما <b>المافيا</b> فبيشوفوا على جوالاتهم بالتفصيل مين شكّ بمين، فالشك الصح بيصير مخاطرة!</li>
+    <li><b>⏳ مدة الليل:</b> نص دقيقة على الأقل حتى لو اختار الكل بسرعة، ودقيقة كحد أقصى.</li>
+    <li><b>📳 تذكير:</b> اللي ما اختار بعد 20 ثانية بيهتز جواله لحاله. وإذا خلصت الدقيقة، بيُحسم الليل باللي اختير: المافيا اللي ما اختاروا ما بينحسبوا، وإذا ما اختار ولا واحد منهم ما في اغتيال، والحامي إذا ما اختار ما بيحمي حدا.</li></ul>
+    <h3>💬 الشات</h3><p>عند كل اللاعبين زر 💬 (عشان وجود الزر ما يفضح حدا)، وفيه:</p><ul class="rules">
+    <li><b>🔒 شات المافيا:</b> للمافيا بس، من لحظة توزيع الأدوار لآخر اللعبة. هون بتتفقوا على الضحية وعلى إلغاء الصوت. محمي، فما حدا غيركم بيقدر يقراه حتى لو فتح الكود.</li>
+    <li><b>🏙️ شات المدينة:</b> بس إذا اختار المضيف «🌍 كل واحد بمكانه». مفتوح بالنهار والتصويت، ومقفول بالليل. وفيه بتنكتب أحداث اللعبة تلقائياً.</li>
+    <li><b>👻 شات الأموات:</b> للي ماتوا، وبيقدروا كمان يقروا شات المافيا.</li></ul>
+    <h3>☝️ الاتهامات السريعة</h3><p>بوضع «كل واحد بمكانه»، بالنهار في زرين: «☝️ أشك بـ…» و«🛡️ أدافع عن…». بيطلع للكل إشعار، وجنب كل اسم بيبيّن عدد الاتهامات والدفاعات. لكل لاعب اتهام واحد ودفاع واحد بكل نهار، وبيقدر يغيّرهم.</p>
+    <h3>🏆 مكافأة المدينة</h3><p>إذا صوّتت المدينة وأعدمت واحداً من <b>المافيا</b>، تظهر صفحة تهنئة، وتكون <b>الليلة التالية آمنة</b>: ما في اغتيال ولا حماية، وبعد ثوانٍ يطلع الصباح. (الإعدام بالتصويت فقط، مش طلقة القنّاص.)</p>
+    <h3>🥁 لحظات التشويق</h3><p>بعد كل تصويت وبعد كل ليل تظهر شاشة «ترقبوا…» لثوانٍ مع اهتزاز الجوال قبل كشف النتيجة. وطلقة القنّاص يعلَن عنها بشاشة حمراء واهتزاز قوي عند الجميع. (الاهتزاز يشتغل على أندرويد؛ متصفح الآيفون لا يسمح به.)</p>
     <h3>الفوز</h3><ul class="rules"><li><b>المدينة</b> تفوز بإخراج كل المافيا.</li><li><b>المافيا</b> تفوز إذا صار عددها مثل عدد البقية أو أكثر.</li></ul>
     <h3>الأموات</h3><p>من يموت يصبح متفرجاً: يرى كل الأدوار وما يحدث في الليل، لكن لا يتكلم ولا يصوّت.</p>`}
 };
@@ -1868,6 +1925,7 @@ app.addEventListener("click",e=>{
   if(t.dataset.pickmode){ setMode(t.dataset.pickmode); S.err=""; S.screen="game"; render(); try{window.scrollTo(0,0);}catch(e){} return; }
   if(t.dataset.goonline!=null){ if(S.mode!=="mafia"&&S.mode!=="hrf"&&S.mode!=="brr"&&!S.cats.filter(k=>leftIn(k)).length){S.err="اختر فئة واحدة على الأقل فيها أسئلة.";render();return;} S.err=""; stopTimer(); S.screen="online"; O.screen="create"; O.err=""; render(); try{window.scrollTo(0,0);}catch(e){} return; }
   if(t.dataset.gojoin!=null){ stopTimer(); S.screen="online"; O.screen="join"; O.err=""; render(); return; }
+  if(t.dataset.mrem!=null){ S.mremote=t.dataset.mrem==="1"; if(S.mremote&&(S.mdur||3)<5) S.mdur=5; render(); return; }
   if(t.dataset.htime){S.htime=+t.dataset.htime;render();return;}
   if(t.dataset.brc){const k=t.dataset.brc,cur=S.brc&&S.brc.length?S.brc:Object.keys(BCATS);S.brc=cur.includes(k)?cur.filter(x=>x!==k):cur.concat([k]);if(!S.brc.length)S.brc=[k];render();return;}
   if(S.screen==="online"&&onlineClick(t)) return;
@@ -1913,6 +1971,7 @@ app.addEventListener("keydown",e=>{
   const id=e.target.id;
   if(id==="fake"){e.preventDefault();submitFake(false);}
   else if(id==="ofake"){e.preventDefault();oSendFake();}
+  else if(id==="mcin"){e.preventDefault();mcSend();}
   else if(id==="ocode"){e.preventDefault();enterRoom(O.codeIn.trim().toLowerCase(),false);}
 });
 
@@ -2021,6 +2080,13 @@ function fbRoomApi(){
       setPriv:(pid,str)=>roomRef.child("priv/"+pid).set(str),
       onPriv:(cb)=>{const r=roomRef.child("priv/"+myPid),f=sn=>{let v=null;try{v=sn.val()?JSON.parse(sn.val()):null;}catch(e){}cb(v);};r.on("value",f);offs.push(()=>r.off("value",f));},
       act:(obj)=>roomRef.child("act/"+myPid).set(JSON.stringify(obj)),
+      // شات المافيا: العضوية (يكتبها المضيف) والقنوات
+      setCm:(m)=>roomRef.child("cm").set(m),
+      chatClear:()=>roomRef.child("chat").remove(),
+      chatSend:(ch,msg)=>roomRef.child("chat/"+ch).push(msg),
+      onChat:(ch,cb,err)=>{ let r=roomRef.child("chat/"+ch); if(r.limitToLast) r=r.limitToLast(100);
+        const f=sn=>{ const v=sn.val()||{}; cb(Object.values(v).filter(Boolean).sort((a,b)=>(a.ts||0)-(b.ts||0))); };
+        r.on("value",f,e=>err&&err(e)); const off=()=>r.off("value",f); offs.push(off); return off; },
       onActs:(cb)=>{const r=roomRef.child("act"),f=sn=>{const v=sn.val()||{},o={};for(const k in v){try{o[k]=JSON.parse(v[k]);}catch(e){}}cb(o);};r.on("value",f);offs.push(()=>r.off("value",f));},
       onPeers:(h,err)=>{
         const cb=snap=>{const v=snap.val()||{};
@@ -2143,7 +2209,7 @@ async function enterRoom(code,host,resume){
   if(host){
     let restored=false;
     if(resume){ try{ const st=await O.R.loadState(); if(st){ for(const k in HS) delete HS[k]; Object.assign(HS,JSON.parse(st)); restored=true; } }catch(e){} }
-    if(!restored) Object.assign(HS,{phase:"lobby",players:[],scores:{},round:0,rounds:S.rounds,timer:S.timer,cats:S.cats.slice(),level:S.level,mode:S.mode||"tmw",dur:(S.mdur||3)*60,htime:S.htime||120,brc:(S.brc||[]).slice(),used:[],deadline:0});
+    if(!restored) Object.assign(HS,{phase:"lobby",players:[],scores:{},round:0,rounds:S.rounds,timer:S.timer,cats:S.cats.slice(),level:S.level,mode:S.mode||"tmw",dur:(S.mdur||3)*60,htime:S.htime||120,brc:(S.brc||[]).slice(),remote:S.mremote?1:0,used:[],deadline:0});
     lastPub="";
     hostIv=setInterval(hostStep,500);
   }
@@ -2340,7 +2406,7 @@ function buildG(){
 }
 function publish(){
   if(!O.R) return;
-  if(HS.mode==="mafia"){ if(HS.phase==="final") mafiaSave(); }
+  if(HS.mode==="mafia"){ if(HS.phase!=="lobby"){ mcMembers(HS); mcSystem(HS); } if(HS.phase==="final") mafiaSave(); }
   else if(HS.phase==="final"&&!HS.saved&&HS.round>0){
     HS.saved=1;
     saveGame({m:"o",gm:HS.mode||"tmw",rc:"tmw-"+O.code,r:HS.round,rs:HS.rounds,lv:HS.level||"all",c:HS.cats,out:HS.out?1:0,
@@ -2358,6 +2424,7 @@ function setG(g){
   if(gs===O.gs) return;
   O.gs=gs; g=g?normG(JSON.parse(gs)):null;
   O.g=g;
+  if(g&&g.md==="mafia") mEffects(g);
   if(g){const k=g.r+":"+g.ph; if(k!==O.key){O.key=k;O.deadline=g.rem?Date.now()+g.rem:0;O.myA=O.sentA=0;O.err="";O.showSc=false;if(g.ph!=="pick")O.myPick=null;
     try{const ae=document.activeElement;if(ae&&ae.blur&&!/^(ofake|hw\d)$/.test(ae.id))ae.blur();}catch(e){}
     if(g.ph==="write"&&g.q&&myIdx()>=0&&O.R) try{O.R.markSeen([myPid],g.q[2]||qid({q:g.q[1]})).catch(()=>{});}catch(e){} }}
@@ -2386,17 +2453,26 @@ const MROLE={M:{n:"مافيا",e:"🔪",d:"تتفق مع فريقك كل ليل�
   S:{n:"القنّاص",e:"🎯",d:"أنت من المدينة، ومعك طلقة واحدة طوال اللعبة تستخدمها في النهار لقتل أي لاعب."},
   C:{n:"مواطن",e:"👤",d:"اكشف المافيا بالنقاش والتصويت في النهار."}};
 const mafiaCount=n=>n<=6?1:n<=9?2:3;
-const MIN_MAFIA=5, M_SNIPER=6;
-function mAssign(n){
-  const r=Array(mafiaCount(n)).fill("M").concat(["P"]); if(n>=M_SNIPER) r.push("S");
-  while(r.length<n) r.push("C");
-  return shuffle(r);
+const MIN_MAFIA=5, M_SNIPER=6, M_NIGHT_MIN=30, M_NIGHT_MAX=60, M_NIGHT_NUDGE=20;
+// توزيع الأدوار بعدالة: عشوائي، لكن اللي أخذ أدواراً مهمة (مافيا، حامي، قنّاص) بآخر الألعاب فرصته أقل يأخذها مرة ثانية،
+// واللي ضل مواطن فرصته أعلى. نتذكر آخر 4 ألعاب بأسماء اللاعبين في نفس الغرفة
+function mAssign(n,H){
+  const specials=Array(mafiaCount(n)).fill("M").concat(["P"]); if(n>=M_SNIPER) specials.push("S");
+  const names=H?H.players.map(p=>p.n):[], hist=(H&&H.mHist||[]).slice(-4), roles=Array(n).fill("C"), free=Array.from({length:n},(_,i)=>i);
+  for(const role of shuffle(specials)){
+    const w=free.map(i=>{ let k=0, same=0; hist.forEach((g,gi)=>{ const r=g[names[i]]; const rec=gi===hist.length-1?2:1; if(r&&r!=="C") k+=rec; if(r===role) same+=rec; }); return 1/((1+2*k)*(1+2*same)); });
+    let x=rnd()*w.reduce((a,b)=>a+b,0), pick=free.length-1; for(let j=0;j<free.length;j++){ x-=w[j]; if(x<=0){ pick=j; break; } }
+    roles[free[pick]]=role; free.splice(pick,1);
+  }
+  if(H){ const g={}; names.forEach((nm,i)=>g[nm]=roles[i]); H.mHist=hist.concat([g]); }
+  return roles;
 }
 const mName=(H,i)=>H.players[i]?H.players[i].n:"?";
 function mStart(H){
-  H.roles=mAssign(H.players.length); H.alive=H.players.map(()=>1); H.day=0; H.snUsed=0; H.snBy=-1;
-  H.ready={}; H.ev=[]; H.pInh={}; H.vlog=[]; H.win=null; H.saved=0; H.kills={}; H.prot=null; H.votes={}; H.cands=null; H.revote=0;
+  H.roles=mAssign(H.players.length,H); H.alive=H.players.map(()=>1); H.day=0; H.snUsed=0; H.snBy=-1;
+  H.ready={}; H.ev=[]; H.pInh={}; H.vlog=[]; H.win=null; H.vetoUsed=0; H.veto=-1; H.vtk=0; H.shk=0; H.safeNext=0; H.safe=0; H.saved=0; H.kills={}; H.prot=null; H.votes={}; H.cands=null; H.revote=0;
   H.dur=H.dur||180; H.phase="role"; H.step=(H.step||0)+1; H.round=1; H.rem=0; H.deadline=0;
+  H.gid=Date.now(); H.cmSent=""; H.evDone=[]; H.evPushed=""; if(O.R&&O.R.chatClear) O.R.chatClear().catch(()=>{});
 }
 function mWin(H){
   const m=H.players.filter((_,i)=>H.alive[i]&&H.roles[i]==="M").length, o=H.players.filter((_,i)=>H.alive[i]&&H.roles[i]!=="M").length;
@@ -2412,29 +2488,40 @@ function mKill(H,t,how){ H.alive[t]=0; H.ev.push(`${how} <b>${esc(mName(H,t))}</
     else H.ev.push("🛡️ لم يبقَ مواطن يستلم مهمة الحامي، فالمدينة بلا حامٍ الآن.");
   }
 }
-function mNight(H){ H.vlog=[]; H.phase="night"; H.kills={}; H.prot=null; H.ev=[]; H.step++; H.deadline=0; H.rem=0; }
+function mNight(H){ H.vlog=[]; H.phase="night"; H.kills={}; H.prot=null; H.nsus={}; H.lastSus={}; H.ev=[]; H.step++; H.deadline=0; H.rem=0; H.sfm=0;
+  // مكافأة المدينة: إذا أعدموا مافيا بالتصويت، الليلة التالية آمنة بلا اغتيال
+  H.safe=H.safeNext?1:0; H.safeNext=0; if(H.safe){ H.deadline=Date.now()+7000; H.rem=7000; }
+  // الليل العادي: 30 ثانية على الأقل (حتى لا يكشف التوقيت أحداً)، ودقيقة كحد أقصى ثم يُحسم بما اختير
+  else { H.nMin=Date.now()+M_NIGHT_MIN*1000; H.nMax=Date.now()+M_NIGHT_MAX*1000; } }
 function mResolveNight(H){
+  if(H.safe){ H.safe=0; H.sfm=1; H.ev=["🌙 مرّت الليلة بأمان… ما في اغتيال، وهاي جائزة شطارتكم امبارح 👏"]; H.day++; H.phase="morning"; H.step++; return; }
   const c={}; Object.values(H.kills).forEach(t=>c[t]=(c[t]||0)+1);
   const mx=Math.max(0,...Object.values(c)), top=Object.keys(c).filter(t=>c[t]===mx).map(Number);
   const t=top.length?top[Math.floor(Math.random()*top.length)]:-1;
   H.ev=[];
   if(t<0||t===H.prot) H.ev.push("🌅 طلع الصباح ولم يمت أحد الليلة.");
   else mKill(H,t,"🌅 طلع الصباح… قُتل الليلة");
+  // 🔍 حدس الليل: نسبة عامة فقط (كم من شكوك المواطنين وقعت على مافيا)، والتفاصيل تذهب للمافيا وحدهم
+  const picks=Object.values(H.nsus||{}); H.lastSus=Object.assign({},H.nsus||{});
+  if(picks.length){ const ok=picks.filter(x=>H.roles[x]==="M").length, pct=Math.round(100*ok/picks.length);
+    // النسب المتطرفة (أقل من 20% أو أكثر من 80%) تفضح كثيراً، فنعلن بدلها رسالة محايدة لا تفرّق بين الحالتين
+    H.ev.push(pct>=20&&pct<=80?`🔍 حدس الليل: <b>${pct}%</b> من المواطنين فهمانين 🧠 و<b>${100-pct}%</b> شوالات 🥔`:"🔍 حدس الليل: الصورة مش واضحة الليلة… 🤷 ما في نسبة تنعلن."); }
   if(!mWin(H)){ H.day++; H.phase="morning"; H.step++; }
 }
 // اللعبة تبدأ بالنهار: نقاش أول يوم ثم التصويت، وبعدها أول ليل
 function mFirstDay(H){ H.day=1; H.ev=["☀️ أول يوم في المدينة… بينكم مافيا متخفية. ناقشوا وحاولوا تكشفوهم!"]; mDay(H); }
-function mDay(H){ H.phase="day"; H.tot=H.dur; H.deadline=Date.now()+H.dur*1000; H.rem=H.dur*1000; H.step++; }
-function mVote(H){ H.vlog=[]; H.phase="vote"; H.votes={}; H.cands=H.players.map((_,i)=>i).filter(i=>H.alive[i]); H.revote=0; H.deadline=0; H.rem=0; H.step++; }
+function mDay(H){ H.sfm=0; H.phase="day"; H.tot=H.dur; H.deadline=Date.now()+H.dur*1000; H.rem=H.dur*1000; H.step++; }
+function mVote(H){ H.vlog=[]; H.phase="vote"; H.votes={}; H.veto=-1; H.vpick={}; H.lastCall=0; H.cands=H.players.map((_,i)=>i).filter(i=>H.alive[i]); H.revote=0; H.deadline=0; H.rem=0; H.step++; }
 function mTally(H){
   const w={}; Object.entries(H.votes).forEach(([v,t])=>{ if(!H.alive[v]) return; w[t]=(w[t]||0)+1; });
   // نحفظ الأصوات لتظهر في صفحة النتيجة: مين صوّت على مين (لكل جولة تصويت في هذا اليوم)
-  H.vlog=(H.vlog||[]).concat([H.players.map((_,i)=>H.votes[i]!=null&&H.alive[i]?H.votes[i]:-1)]);
+  H.vlog=(H.vlog||[]).concat([H.players.map((_,i)=>i===H.veto?-2:H.votes[i]!=null&&H.alive[i]?H.votes[i]:-1)]);
   const mx=Math.max(0,...Object.values(w)), top=Object.keys(w).filter(t=>w[t]===mx).map(Number);
-  H.ev=[];
+  H.ev=H.veto>=0?[`🚫 المافيا ألغت صوت <b>${esc(mName(H,H.veto))}</b> في هذا التصويت.`]:[];
   if(!top.length){ H.ev.push("لم يصوّت أحد، فلا إعدام اليوم."); H.phase="verdict"; H.step++; return; }
-  if(top.length===1){ mKill(H,top[0],"⚖️ قررت المدينة إعدام"); if(!mWin(H)){ H.phase="verdict"; H.step++; } return; }
-  if(!H.revote){ H.revote=1; H.cands=top; H.votes={}; H.ev.push(`تعادل في الأصوات بين ${top.map(i=>"<b>"+esc(mName(H,i))+"</b>").join(" و ")}، فالتصويت الثاني بينهم فقط.`); H.phase="vote"; H.step++; return; }
+  if(top.length===1){ const wasM=H.roles[top[0]]==="M"; mKill(H,top[0],"⚖️ قررت المدينة إعدام");
+    if(!mWin(H)){ if(wasM) H.safeNext=1; H.phase="verdict"; H.step++; } return; }
+  if(!H.revote){ H.revote=1; H.cands=top; H.votes={}; H.veto=-1; H.vpick={}; H.lastCall=0; H.ev.push(`تعادل في الأصوات بين ${top.map(i=>"<b>"+esc(mName(H,i))+"</b>").join(" و ")}، فالتصويت الثاني بينهم فقط.`); H.phase="vote"; H.step++; return; }
   H.ev.push("تعادل مرة ثانية، فلا إعدام اليوم."); H.phase="verdict"; H.step++;
 }
 function mafiaStep(H,now){
@@ -2442,25 +2529,41 @@ function mafiaStep(H,now){
   // طلقة القنّاص: في النهار أو أثناء التصويت، مرة واحدة
   if((H.phase==="day"||H.phase==="vote")&&!H.snUsed) H.players.forEach((pl,i)=>{
     if(H.snUsed||H.roles[i]!=="S"||!H.alive[i]) return; const a=act(i);
-    if(a&&a.k==="shoot"&&Number.isInteger(a.t)&&a.t!==i&&H.alive[a.t]){ H.snUsed=1; H.snBy=i; H.ev=[];
+    if(a&&a.k==="shoot"&&Number.isInteger(a.t)&&a.t!==i&&H.alive[a.t]){ H.snUsed=1; H.snBy=i; H.ev=[]; H.shk=Date.now();
       mKill(H,a.t,`🎯 دوّت طلقة قنّاص! والقنّاص ما زال مجهولاً. قُتل`); delete H.votes[a.t];
       if(H.cands) H.cands=H.cands.filter(c=>c!==a.t);
       if(!mWin(H)) H.step++; }
   });
   if(H.phase==="role"){ H.players.forEach((_,i)=>{const a=act(i); if(a&&a.k==="ready") H.ready[i]=1;}); if(H.players.every((_,i)=>H.ready[i])) mFirstDay(H); }
+  else if(H.phase==="night"&&H.safe){ if(now>H.deadline) mResolveNight(H); }
   else if(H.phase==="night"){
     H.players.forEach((_,i)=>{ if(!H.alive[i]) return; const a=act(i); if(!a||!Number.isInteger(a.t)||!H.alive[a.t]) return;
       if(H.roles[i]==="M"&&a.k==="kill"&&H.roles[a.t]!=="M") H.kills[i]=a.t;
-      if(H.roles[i]==="P"&&a.k==="prot") H.prot=a.t; });
-    const mOk=H.players.every((_,i)=>!(H.alive[i]&&H.roles[i]==="M")||H.kills[i]!=null);
-    const pOk=!H.players.some((_,i)=>H.alive[i]&&H.roles[i]==="P")||H.prot!=null;
-    if(mOk&&pOk) mResolveNight(H);
+      if(H.roles[i]==="P"&&a.k==="prot") H.prot=a.t;
+      if(H.roles[i]!=="M"&&H.roles[i]!=="P"&&a.k==="sus") H.nsus[i]=a.t; });
+    // الليل ينتهي فقط حين يختار الجميع (المواطنون يختارون اختياراً صورياً)، فلا يكشف توقيت انتهاء الليل من كان يتحرك
+    const done=i=>!H.alive[i]||(H.roles[i]==="M"?H.kills[i]!=null:H.roles[i]==="P"?H.prot!=null:H.nsus[i]!=null);
+    if((H.players.every((_,i)=>done(i))&&now>=(H.nMin||0))||now>=(H.nMax||Infinity)) mResolveNight(H);
   }
   else if(H.phase==="day"){ if(H.deadline&&now>H.deadline) mVote(H); }
   else if(H.phase==="vote"){
-    H.players.forEach((_,i)=>{ if(!H.alive[i]) return; const a=act(i); if(H.votes[i]==null&&a&&a.k==="vote"&&Number.isInteger(a.t)&&H.cands.includes(a.t)&&a.t!==i) H.votes[i]=a.t; }); // الصوت نهائي: أول صوت فقط
-    const voters=H.players.map((_,i)=>i).filter(i=>H.alive[i]&&!(H.cands.length===1&&H.cands[0]===i));
-    if(voters.length&&voters.every(i=>H.votes[i]!=null)) mTally(H);
+    // 🚫 إلغاء صوت: مرة واحدة في اللعبة لفريق المافيا، على صوت مواطن في هذه الجولة فقط، ويُعلن للجميع
+    // المافيا لازم تتفق: كل المافيا الأحياء على نفس الشخص (ومع 3 أو أكثر تكفي الأغلبية)
+    if(!H.vetoUsed){ H.vpick=H.vpick||{};
+      const ms=H.players.map((_,i)=>i).filter(i=>H.alive[i]&&H.roles[i]==="M");
+      ms.forEach(i=>{ const a=act(i); if(a&&a.k==="veto"&&Number.isInteger(a.t)&&H.alive[a.t]&&H.roles[a.t]!=="M") H.vpick[i]=a.t; else if(a&&a.k==="vetox") delete H.vpick[i]; });
+      const need=Math.floor(ms.length/2)+1, cnt={}; ms.forEach(i=>{ if(H.vpick[i]!=null) cnt[H.vpick[i]]=(cnt[H.vpick[i]]||0)+1; });
+      const t=Object.keys(cnt).map(Number).find(k=>cnt[k]>=need);
+      if(t!=null){ H.vetoUsed=1; H.veto=t; delete H.votes[t]; H.vtk=Date.now(); if(H.lastCall) H.lastCall=Math.max(H.lastCall,now+4000);
+        H.ev=(H.ev||[]).filter(x=>!/^🚫/.test(x)).concat([`🚫 المافيا ألغت صوت <b>${esc(mName(H,t))}</b> في هذا التصويت!`]); } }
+    H.players.forEach((_,i)=>{ if(!H.alive[i]||i===H.veto) return; const a=act(i); if(H.votes[i]==null&&a&&a.k==="vote"&&Number.isInteger(a.t)&&H.cands.includes(a.t)&&a.t!==i) H.votes[i]=a.t; }); // الصوت نهائي: أول صوت فقط
+    const voters=H.players.map((_,i)=>i).filter(i=>H.alive[i]&&i!==H.veto&&!(H.cands.length===1&&H.cands[0]===i));
+    if(voters.length&&voters.every(i=>H.votes[i]!=null)){
+      // فرصة أخيرة مخفية (5 ثوانٍ بلا عدّاد) ما دام إلغاء الصوت لم يُستخدم، حتى لا يُعرف من لمس جواله
+      if(H.lastCall){ if(now>H.lastCall) mTally(H); }
+      else if(H.vetoUsed||!H.players.some((_,i)=>H.alive[i]&&H.roles[i]==="M")) mTally(H);
+      else H.lastCall=now+5000;
+    }
   }
   mPrivs(H);
 }
@@ -2486,6 +2589,8 @@ function mPrivs(H){
     if(r==="M"||all) v.mates=H.players.map((_,j)=>j).filter(j=>H.roles[j]==="M");
     if(H.phase==="night"&&(r==="M"||all)) v.kills=H.kills;
     if(H.phase==="night"&&(r==="P"||all)) v.prot=H.prot;
+    if(H.phase==="vote"&&!H.vetoUsed&&(r==="M"||all)) v.vp=H.vpick||{};
+    if(["morning","day","vote","verdict"].includes(H.phase)&&(r==="M"||all)&&H.lastSus&&Object.keys(H.lastSus).length) v.ls=H.lastSus;
     if(all) v.all=H.roles;
     const s=JSON.stringify(v); if(PRIV_CACHE[pl.p]===s) return; PRIV_CACHE[pl.p]=s;
     O.R.setPriv(pl.p,s).catch(()=>{ delete PRIV_CACHE[pl.p]; });
@@ -2493,14 +2598,16 @@ function mPrivs(H){
 }
 function mafiaG(){
   const H=HS,n=H.players.length;
-  const g={md:"mafia",ph:H.phase,r:H.step||0,day:H.day||0,pl:H.players.map(p=>p.n),pp:H.players.map(p=>p.p),sc:H.players.map(()=>0)};
+  const g={md:"mafia",ph:H.phase,r:H.step||0,day:H.day||0,gi:H.gid||0,rmt:H.remote?1:0,pl:H.players.map(p=>p.n),pp:H.players.map(p=>p.p),sc:H.players.map(()=>0)};
   if(H.phase==="lobby"){ g.dur=H.dur; return g; }
   g.al=H.alive.slice(); g.dr=H.players.map((_,i)=>H.alive[i]?"":H.roles[i]); g.ev=H.ev||[]; g.sn=H.snUsed?1:0; // لا ننشر من هو القنّاص: يبقى مجهولاً بعد طلقته
   g.mc=mafiaCount(n); g.hasS=n>=M_SNIPER?1:0; if(H.vlog&&H.vlog.length&&(H.phase==="verdict"||H.phase==="final"||H.phase==="vote")) g.vl=H.vlog;
   if(H.phase==="role") g.rd=Object.keys(H.ready).map(Number);
-  if(H.phase==="night") g.nd=H.players.map((_,i)=>i).filter(i=>H.alive[i]&&((H.roles[i]==="M"&&H.kills[i]!=null)||(H.roles[i]==="P"&&H.prot!=null))).length;
+  if(H.shk) g.shk=H.shk; if(H.safeNext) g.sfn=1; if(H.phase==="night"&&H.safe){ g.safe=1; g.rem=H.rem; } if(H.phase==="morning"&&H.sfm) g.sfm=1;
+  if(H.phase==="night"&&!H.safe) g.nd=H.players.map((_,i)=>i).filter(i=>H.alive[i]&&(H.roles[i]==="M"?H.kills[i]!=null:H.roles[i]==="P"?H.prot!=null:H.nsus[i]!=null)).length;
   if(H.phase==="day"){ g.rem=H.rem; g.tot=H.tot; }
-  if(H.phase==="vote"){ g.cd=H.cands; g.vt=H.players.map((_,i)=>H.votes[i]!=null?H.votes[i]:-1); g.rv=H.revote; }
+  if(H.phase==="vote"){ g.cd=H.cands; g.vt=H.players.map((_,i)=>i===H.veto?-2:H.votes[i]!=null?H.votes[i]:-1); g.rv=H.revote; g.vto=H.veto; }
+  g.vu=H.vetoUsed?1:0; if(H.vtk) g.vtk=H.vtk;
   if(H.phase==="final"){ g.win=H.win; g.ar=H.roles; g.inh=Object.keys(H.pInh||{}).map(Number); }
   return g;
 }
@@ -2509,13 +2616,42 @@ function mafiaSave(){
   saveGame({m:"o",gm:"mafia",rc:"tmw-"+O.code,r:H.day||1,rs:H.day||1,lv:"all",c:[],out:0,
     p:H.players.map((pl,i)=>({id:pl.p,n:pl.n,s:(H.win==="M")===(H.roles[i]==="M")?1:0,f:0,d:0,b:0,a:0,ro:H.roles[i]}))});
 }
-// ---------- واجهات اللاعب
+// ---------- لحظات التشويق: ارتجاج الجوال وشاشة «ترقبوا» قبل كشف النتيجة
+const buzz=p=>{ try{ navigator.vibrate&&navigator.vibrate(p); }catch(e){} };
+function mEffects(g){
+  const now=Date.now();
+  // طلقة القنّاص: إعلان أحمر واهتزاز قوي عند الجميع (فقط إذا كانت الطلقة للتو)
+  if(g.shk&&g.shk!==O.lastShk){ O.lastShk=g.shk; if(Math.abs(now-g.shk)<10000){ O.shotUntil=now+5000; buzz([500,120,500,120,900]); setTimeout(render,5100); } }
+  if(g.vtk&&g.vtk!==O.lastVtk){ O.lastVtk=g.vtk; if(Math.abs(now-g.vtk)<10000){ O.vetoFlash=now+4000; buzz([300,100,300]); setTimeout(render,4100); } }
+  const prev=O.mPh; O.mPh=g.ph;
+  if(g.ph==="night"&&!g.safe&&(prev!=="night"||O.nightR!==g.r)&&prev!==undefined){ if(prev!=="night"){ O.nightAt=now; O.nudged=0; setTimeout(()=>{ if(O.g&&O.g.ph==="night"&&!mPicked(O.g)){ O.nudged=1; buzz([250,100,250,100,250]); render(); } },M_NIGHT_NUDGE*1000); } }
+  if(g.ph==="night") O.nightR=g.r;
+  if(prev&&prev!==g.ph){
+    const after=(prev==="vote"&&(g.ph==="verdict"||g.ph==="final"))?"vote":(prev==="night"&&(g.ph==="morning"||g.ph==="final")&&!g.sfm)?"night":"";
+    if(after){ O.sus={k:after,until:now+4500}; buzz([200,120,200,120,200,120,600]); setTimeout(render,4600); }
+  }
+}
+function mPicked(g){
+  const P=O.priv||{}, me=myIdx(), r=P.role, s=O.mySent&&O.mySent.r===g.r?O.mySent.k:null;
+  if(r==="M") return (P.kills&&P.kills[me]!=null)||s==="kill";
+  if(r==="P") return P.prot!=null||s==="prot";
+  return s==="sus";
+}
+function mSuspense(g){
+  const now=Date.now();
+  if(O.shotUntil>now) return `<section class="card mshot"><div class="mbig">💥</div><h1>طلقة قنّاص!</h1><div>انتبهوا… في قنّاص بين المواطنين، وأطلق طلقته هلّق!</div></section>`;
+  if(O.sus&&O.sus.until>now){
+    if(O.sus.k==="vote") return `<section class="card msus"><div class="mbig">🥁</div><h1>انتهى التصويت!</h1><div>ترقبوا النتيجة… مين رح تعدمه المدينة؟ وهل هو مافيا ولا بريء؟</div><div class="mdots"><span></span><span></span><span></span></div></section>`;
+    return `<section class="card msus night"><div class="mbig">🌙</div><h1>انتهى الليل…</h1><div>ترقبوا! هل نجحت المافيا في الاغتيال، ولا الحامي كان حدق وفهمان؟ 🛡️</div><div class="mdots"><span></span><span></span><span></span></div></section>`;
+  }
+  return "";
+}
 const mAct=(k,t)=>{ if(!O.R||!O.R.act||!O.g) return; O.R.act({r:O.g.r,k,t:t==null?-1:t,s:Date.now()}).catch(()=>{}); O.mySent={r:O.g.r,k,t}; render(); };
 const mClock=ms=>{ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
 function mPlayersHTML(g,me,P){
   const all=P&&P.all;
   return `<div class="mlist">${g.pl.map((n,i)=>{const dead=!g.al[i], r=g.dr[i]||(all?all[i]:"")||(P&&P.mates&&P.mates.includes(i)?"M":"");
-    return `<div class="mp${dead?" dead":""}${i===me?" me":""}"><span>${dead?"💀":"🙂"} ${esc(n)}${i===me?" (أنت)":""}</span>${r?`<small>${MROLE[r].e} ${MROLE[r].n}</small>`:""}</div>`;}).join("")}</div>`;
+    return `<div class="mp${dead?" dead":""}${i===me?" me":""}"><span>${dead?"💀":"🙂"} ${esc(n)}${i===me?" (أنت)":""}${dead?"":mcBadges(g,i)}</span>${r?`<small>${MROLE[r].e} ${MROLE[r].n}</small>`:""}</div>`;}).join("")}</div>`;
 }
 function mTargets(g,me,list,attr,sel,label){
   return `<div class="ogrid">${list.map(i=>`<button class="opt${sel===i?" mine":""}" data-o="${attr}" data-t="${i}"><span class="ot">${esc(g.pl[i])}${i===me?" (أنت)":""}</span>${label?label(i):""}</button>`).join("")}</div>`;
@@ -2527,9 +2663,14 @@ function mVotesLog(g){
     const tg=[...new Set(row.filter(t=>t>=0))].sort((a,b)=>row.filter(t=>t===b).length-row.filter(t=>t===a).length);
     const none=row.map((t,v)=>t<0&&g.al&&(g.al[v]||g.dr&&g.dr[v])?v:-1).filter(v=>v>=0&&row.some(x=>x>=0)&&g.pl[v]);
     return `${L.length>1?`<div class="muted"><b>${k===0?"التصويت الأول":"التصويت الثاني (بين المتعادلين)"}</b></div>`:""}<div class="mlist">${tg.map(t=>{const by=row.map((x,v)=>x===t?v:-1).filter(v=>v>=0);
-      return `<div class="mp"><span>${esc(g.pl[t])} <b>${by.length}</b></span><small>صوّت عليه: ${by.map(v=>esc(g.pl[v])).join("، ")}</small></div>`;}).join("")}</div>`;}).join("")}</section>`;
+      return `<div class="mp"><span>${esc(g.pl[t])} <b>${by.length}</b></span><small>صوّت عليه: ${by.map(v=>esc(g.pl[v])).join("، ")}</small></div>`;}).join("")}${row.map((x,v)=>x===-2?`<div class="mp"><span>🚫 ${esc(g.pl[v])}</span><small>صوته ملغى من المافيا</small></div>`:"").join("")}</div>`;}).join("")}</section>`;
 }
 function mafiaView(g,me,leave){
+  mcSync(g); MC.cnt=mcCounts(g);
+  const inner=mafiaViewInner(g,me,leave);
+  return (["day","vote"].includes(g.ph)&&!(O.shotUntil>Date.now())?inner+mcAccuseHTML(g,me):inner)+mcHTML(g,me);
+}
+function mafiaViewInner(g,me,leave){
   const P=O.priv&&O.priv.st!=null?O.priv:null, role=P&&P.role, alive=me>=0&&g.al&&g.al[me];
   const host=O.host, ev=(g.ev||[]).map(t=>`<div class="mev">${t}</div>`).join("");
   const sent=k=>O.mySent&&O.mySent.r===g.r&&O.mySent.k===k?O.mySent.t:null;
@@ -2541,6 +2682,7 @@ function mafiaView(g,me,leave){
     :`<button class="btn ghost" data-o="msnarm">🎯 استخدم طلقة القنّاص</button>`;
   if(me<0&&g.ph!=="final") return `<section class="card"><div class="muted">أنت تشاهد هذه اللعبة فقط لأنك دخلت بعد بدايتها.</div>${mPlayersHTML(g,-1,null)}</section>${leave}`;
   if(!P&&g.ph!=="final") return waitCard("جارٍ استلام دورك السري…");
+  const susp=mSuspense(g); if(susp) return susp;
   if(g.ph==="role"){
     const ok=(g.rd||[]).includes(me)||sent("ready")!=null;
     const mates=role==="M"&&P.mates?`<div class="muted">فريق المافيا: <b>${P.mates.map(i=>esc(g.pl[i])+(i===me?" (أنت)":"")).join("، ")}</b></div>`:"";
@@ -2549,6 +2691,7 @@ function mafiaView(g,me,leave){
       ${ok?waitCard(`بانتظار البقية… ${(g.rd||[]).length} من ${g.pl.length} جاهزون`):`<button class="btn" data-o="mready">فهمت دوري ✓</button>`}
       ${host?`<button class="btn ghost small" data-o="mskip">ابدأ النهار دون انتظار</button>`:""}`;
   }
+  if(g.ph==="night"&&g.safe) return `${deadBanner}<section class="card msafe"><div class="mbig">😴</div><h1>ليلة آمنة!</h1><div>المافيا ممنوعة من الاغتيال الليلة، لأنكم كشفتوا واحد منهم. ناموا مرتاحين… الصباح جاي.</div></section><section class="card">${mPlayersHTML(g,me,P)}</section>`;
   if(g.ph==="night"){
     let body;
     if(!alive) body=`<div class="muted">الليل يجري الآن.</div>${P.kills?`<div class="muted">اختيار المافيا: ${Object.entries(P.kills).map(([m,t])=>esc(g.pl[m])+" ← "+esc(g.pl[t])).join("، ")||"لم يختاروا بعد"}</div>`:""}${P.prot!=null?`<div class="muted">الحامي يحمي: ${esc(g.pl[P.prot])}</div>`:""}`;
@@ -2557,27 +2700,36 @@ function mafiaView(g,me,leave){
         ${mTargets(g,me,g.pl.map((_,i)=>i).filter(i=>g.al[i]&&!(P.mates||[]).includes(i)),"mkill",mine,i=>{const by=Object.entries(P.kills||{}).filter(([,t])=>+t===i).map(([m])=>g.pl[m]);return by.length?`<span class="by">${by.map(esc).join("، ")}</span>`:"";})}`; }
     else if(role==="P"){ const mine=P.prot!=null?+P.prot:sent("prot");
       body=`<h2>🛡️ من تحمي الليلة؟</h2><div class="muted">تستطيع حماية نفسك.</div>${mTargets(g,me,g.pl.map((_,i)=>i).filter(i=>g.al[i]),"mprot",mine)}`; }
-    else body=`<h2>🌙 حلّ الليل</h2><div class="muted">أغمض عينيك… المافيا والحامي يتحركون الآن.</div>${sent("sleep")!=null?'<div class="muted">😴 نائم…</div>':'<button class="btn ghost" data-o="msleep">😴 أنا نائم</button>'}`;
-    return `${deadBanner}${inhB0}<section class="card">${body}</section><section class="card">${roleCard}${mPlayersHTML(g,me,P)}</section>${host?`<button class="btn ghost small" data-o="mskip">أنهِ الليل الآن</button>`:""}`;
+    else { const mine=sent("sus");
+      body=`<h2>🌙 حلّ الليل</h2><div class="muted">الكل بيختار بالليل عشان ما حدا ينكشف من لمس جواله. اختار مين بتشك فيه. بالصباح بتطلع نسبة عامة: كم واحد منكم «فهمان» وكم «شوال» 😄 بس انتبه: المافيا بيشوفوا مين شكّ بمين!</div>
+        ${mTargets(g,me,g.pl.map((_,i)=>i).filter(i=>g.al[i]&&i!==me),"msus",mine)}${mine!=null?'<div class="muted">😴 تم… استنّى الصباح.</div>':""}`; }
+    const nudge=alive&&O.nudged&&!mPicked(g)?`<div class="notice mveto" role="alert">⏰ لسا ما اخترت! الليل بيستنّاك… وإذا خلصت الدقيقة رح يخلص الليل بدون اختيارك.</div>`:"";
+    return `${deadBanner}${inhB0}${nudge}<section class="card">${body}<div class="muted">(${g.nd||0} من ${g.al.filter(Boolean).length} اختاروا) الليل بيستمر نص دقيقة على الأقل.</div></section><section class="card">${roleCard}${mPlayersHTML(g,me,P)}</section>${host?`<button class="btn ghost small" data-o="mskip">أنهِ الليل الآن</button>`:""}`;
   }
-  if(g.ph==="morning") return `${deadBanner}${inhB0}<section class="card"><div class="eyebrow">الصباح — اليوم ${g.day}</div>${ev}</section><section class="card">${mPlayersHTML(g,me,P)}</section>
+  const lsCard=P&&P.ls&&(role==="M"||P.all)?`<section class="card msecret"><div class="eyebrow">🕵️ للمافيا بس: مين شكّ بمين الليلة</div><div class="mlist">${Object.entries(P.ls).map(([v,x])=>`<div class="mp${(P.mates||[]).includes(+x)?" bout":""}"><span>${esc(g.pl[v])}</span><small>شكّ بـ ${esc(g.pl[x])}${(P.mates||[]).includes(+x)?" ⚠️ (منكم!)":""}</small></div>`).join("")}</div></section>`:"";
+  if(g.ph==="morning") return `${deadBanner}${inhB0}<section class="card"><div class="eyebrow">الصباح — اليوم ${g.day}</div>${ev}</section>${lsCard}<section class="card">${mPlayersHTML(g,me,P)}</section>
     ${host?`<button class="btn" data-o="mdiscuss">☀️ ابدأ النقاش</button>`:waitCard("بانتظار المضيف ليبدأ النقاش")}`;
   if(g.ph==="day") return `${deadBanner}${inhB0}<section class="card"><div class="eyebrow">النقاش — اليوم ${g.day}</div><div class="mclock" id="mclock">${mClock(O.deadline?O.deadline-Date.now():g.rem)}</div>
-      <div class="muted">ناقشوا: من تظنون أنه من المافيا؟ بعد انتهاء الوقت يبدأ التصويت.</div>${ev}</section>
+      <div class="muted">ناقشوا: من تظنون أنه من المافيا؟ بعد انتهاء الوقت يبدأ التصويت.</div>${ev}</section>${lsCard}
     ${snHTML}<section class="card">${mPlayersHTML(g,me,P)}</section>
     ${host?`<div class="row">${g.tot+60<=900?`<button class="btn ghost" data-o="mmore">+ دقيقة</button>`:""}<button class="btn" data-o="mvote">🗳️ ابدأ التصويت الآن</button></div>`:""}`;
   if(g.ph==="vote"){
-    const voters=g.pl.map((_,i)=>i).filter(i=>g.al[i]), done=voters.filter(i=>g.vt[i]>=0).length;
+    const voters=g.pl.map((_,i)=>i).filter(i=>g.al[i]&&i!==+g.vto), done=voters.filter(i=>g.vt[i]>=0).length;
     const mine=g.vt[me]>=0?g.vt[me]:sent("vote");
-    const voted=mine!=null&&mine>=0, canVote=alive&&!voted&&!(g.cd.length===1&&g.cd[0]===me);
+    const vetoed=+g.vto===me, voted=mine!=null&&mine>=0, canVote=alive&&!vetoed&&!voted&&!(g.cd.length===1&&g.cd[0]===me);
+    const vp=(P&&P.vp)||{}, myVp=vp[me]!=null?+vp[me]:null, mAlive=(P.mates||[]).filter(i=>g.al[i]), need=Math.floor(mAlive.length/2)+1;
+    const vetoBtn=role==="M"&&alive&&!g.vu?(O.vetoArm||myVp!=null?`<section class="card"><div class="eyebrow">🚫 إلغاء صوت مواطن (مرة وحدة باللعبة)</div><div class="muted">${mAlive.length>1?`لازم ${need===mAlive.length?"كل المافيا":`${need} من ${mAlive.length}`} تختاروا <b>نفس الشخص</b> حتى يتنفّذ. إذا اختلفتوا ما بيصير شي وبتضل الميزة معكم.`:"أنت آخر مافيا، فقرارك لحالك."} والكل رح يعرف إن الصوت انلغى، بس مش مين منكم اختار.</div>
+      ${mTargets(g,me,g.pl.map((_,i)=>i).filter(i=>g.al[i]&&!(P.mates||[]).includes(i)),"mveto",myVp,i=>{const by=Object.entries(vp).filter(([m,t])=>+t===i&&g.al[+m]).map(([m])=>g.pl[m]);return by.length?`<span class="by">${by.map(esc).join("، ")}</span>`:"";})}
+      <button class="btn ghost small" data-o="mvetocancel">${myVp!=null?"اسحب اختياري":"إلغاء"}</button></section>`:`<button class="btn ghost small" data-o="mvetoarm">🚫 ألغِ صوت مواطن</button>`):"";
+    const vetoNote=+g.vto>=0?`<div class="notice${O.vetoFlash>Date.now()?" mveto":""}" role="alert">🚫 المافيا ألغت صوت <b>${esc(g.pl[+g.vto])}</b> بهالتصويت!${vetoed?" (صوتك أنت)":""}</div>`:"";
     const list=g.cd.map(i=>{const by=g.vt.map((t,v)=>t===i?v:-1).filter(v=>v>=0);
       return canVote&&i!==me?`<button class="opt${mine===i?" mine":""}" data-o="mvoteto" data-t="${i}"><span class="ot">${esc(g.pl[i])}</span><span class="by">${by.length?by.map(v=>esc(g.pl[v])).join("، "):"—"}</span></button>`
         :`<div class="opt rv"><span class="ot">${esc(g.pl[i])}${i===me?" (أنت)":""}</span><span class="by">${by.length?by.map(v=>esc(g.pl[v])).join("، "):"—"}</span></div>`;}).join("");
-    return `${deadBanner}${inhB0}<section class="card"><div class="eyebrow">${g.rv?"التصويت الثاني (بين المتعادلين)":"التصويت"} — من تُعدم المدينة؟</div>${ev}
-      <div class="muted">${voted?`✅ صوّتت على <b>${esc(g.pl[mine])}</b>، وصوتك نهائي.`:alive?"التصويت علني ونهائي: ضغطة وحدة وما بتقدر تغيّر صوتك.":""} (${done} من ${voters.length} صوّتوا)</div><div class="ogrid">${list}</div></section>
-      ${snHTML}${host?`<button class="btn ghost small" data-o="mendvote">أنهِ التصويت الآن</button>`:""}`;
+    return `${deadBanner}${inhB0}${vetoNote}<section class="card"><div class="eyebrow">${g.rv?"التصويت الثاني (بين المتعادلين)":"التصويت"} — من تُعدم المدينة؟</div>${ev.replace(/<div class="mev">🚫[^]*?<\/div>/g,"")}
+      <div class="muted">${vetoed?"🚫 صوتك ملغى بهالتصويت.":voted?`✅ صوّتت على <b>${esc(g.pl[mine])}</b>، وصوتك نهائي.`:alive?"التصويت علني ونهائي: ضغطة وحدة وما بتقدر تغيّر صوتك.":""} (${done} من ${voters.length} صوّتوا)</div><div class="ogrid">${list}</div></section>
+      ${vetoBtn}${snHTML}${host?`<button class="btn ghost small" data-o="mendvote">أنهِ التصويت الآن</button>`:""}`;
   }
-  if(g.ph==="verdict") return `${deadBanner}${inhB0}<section class="card"><div class="eyebrow">نتيجة التصويت</div>${ev}</section>${mVotesLog(g)}<section class="card">${mPlayersHTML(g,me,P)}</section>
+  if(g.ph==="verdict") return `${deadBanner}${inhB0}${g.sfn?`<div class="notice mwin" role="alert">🎉 كشفتوا مافيا! الليلة الجاية آمنة على المواطنين.</div><section class="card msafe"><div class="mbig">🏆</div><h1>مبروك يا أهل المدينة!</h1><div>طلّعتوا واحد من المافيا، وجائزتكم: <b>الليلة الجاية آمنة</b>، ما في اغتيال. كمّلوا هيك!</div></section>`:""}<section class="card"><div class="eyebrow">نتيجة التصويت</div>${ev}</section>${mVotesLog(g)}<section class="card">${mPlayersHTML(g,me,P)}</section>
     ${host?`<button class="btn" data-o="mnight">${g.day===1?"🌙 أول ليل":"🌙 الليل التالي"}</button>`:waitCard("بانتظار المضيف…")}`;
   if(g.ph==="final"){
     const mw=g.win==="M", ar=g.ar||[];
@@ -2590,9 +2742,14 @@ function mafiaView(g,me,leave){
   return waitCard("…");
 }
 function mafiaClick(a,t){
+  if(mcClick(a,t)) return true;
   const T=+t.dataset.t;
   if(a==="mready") mAct("ready");
   else if(a==="msleep") mAct("sleep");
+  else if(a==="msus") mAct("sus",T);
+  else if(a==="mvetoarm"){O.vetoArm=true;render();}
+  else if(a==="mvetocancel"){ O.vetoArm=false; const P=O.priv; if(P&&P.vp&&P.vp[myIdx()]!=null) mAct("vetox"); else render(); }
+  else if(a==="mveto") mAct("veto",T);
   else if(a==="mkill") mAct("kill",T);
   else if(a==="mprot") mAct("prot",T);
   else if(a==="mvoteto"){ const g=O.g; if(!(g&&g.vt&&g.vt[myIdx()]>=0)&&!(O.mySent&&O.mySent.r===g.r&&O.mySent.k==="vote")) mAct("vote",T); }
@@ -2607,6 +2764,131 @@ function mafiaClick(a,t){
   else if(O.host&&a==="mnight") mafiaAction("night");
   else return false;
   return true;
+}
+
+// ================= 💬 شات المافيا =================
+// زر واحد عند الجميع (حتى لا تفضح الأيقونة أحداً)، وفيه تبويبات:
+//  🏙️ المدينة: علني، مفتوح بالنهار والتصويت فقط، ويظهر فقط إذا اختار المضيف «كل واحد بمكانه»
+//  🔒 المافيا: للمافيا فقط طول اللعبة (والأموات يقرؤونه)
+//  👻 الأموات: للأموات فقط
+// الحماية من Firebase: المضيف يكتب لكل لاعب «عضويته» في rooms/<code>/cm/<uid> (A حي، M مافيا حي، D ميت)،
+// وقواعد القاعدة تسمح بالقراءة والكتابة حسبها، فلا أحد يقرأ شات المافيا حتى لو فتح الكود.
+const MC_MAX=150, MC_GAP=1200;
+const MC={msgs:{pub:[],maf:[],dead:[]}, subs:{}, seen:{pub:0,maf:0,dead:0}, last:0, code:"", gi:0};
+function mcReset(){ Object.values(MC.subs).forEach(f=>{try{f();}catch(e){}}); MC.subs={}; MC.msgs={pub:[],maf:[],dead:[]}; MC.seen={pub:0,maf:0,dead:0}; MC.toastAt=0; MC.firstLoad={}; }
+// المضيف: عضوية الشات لكل لاعب
+function mcMembers(H){
+  if(!O.R||!O.R.setCm||!H.roles) return;
+  const m={}; H.players.forEach((p,i)=>{ m[p.p]=!H.alive[i]?"D":H.roles[i]==="M"?"M":"A"; });
+  const s=JSON.stringify(m); if(H.cmSent===s) return; H.cmSent=s; O.R.setCm(m).catch(()=>{ H.cmSent=""; });
+}
+// المضيف: رسائل النظام في شات المدينة (الأحداث المهمة)
+function mcSystem(H){
+  if(!O.R||!O.R.chatSend||!H.remote) return;
+  const key=H.step+"|"+(H.ev||[]).join("|"); if(H.evPushed===key) return; H.evPushed=key;
+  if(!["morning","verdict","day","final"].includes(H.phase)) return;
+  (H.ev||[]).forEach(t=>{ const x=String(t).replace(/<[^>]+>/g,""), key=(H.day||0)+"|"+H.phase+"|"+x; if(H.evDone&&H.evDone.includes(key)) return; H.evDone=(H.evDone||[]).slice(-60).concat([key]);
+    O.R.chatSend("pub",{u:myPid,n:"📢",t:x.slice(0,200),s:1,ts:Date.now(),d:H.day||0}).catch(()=>{}); });
+}
+// اللاعب: الاشتراك في القنوات المسموحة له فقط
+function mcSync(g){
+  if(!O.R||!O.R.onChat||!g||g.md!=="mafia"||g.ph==="lobby"){ if(Object.keys(MC.subs).length) mcReset(); return; }
+  if(MC.code!==O.code||MC.gi!==g.gi){ mcReset(); MC.code=O.code; MC.gi=g.gi; }
+  const me=myIdx(), P=O.priv||{}, dead=me>=0&&g.al&&!g.al[me], role=P.role;
+  const want={pub:me>=0||O.host, maf:me>=0&&(role==="M"||dead), dead:me>=0&&dead};
+  for(const ch of ["pub","maf","dead"]){
+    if(want[ch]&&!MC.subs[ch]){ MC.firstLoad[ch]=1; MC.subs[ch]=O.R.onChat(ch,list=>mcIncoming(ch,list),()=>{ delete MC.subs[ch]; }); }
+  }
+}
+function mcIncoming(ch,list){
+  const old=MC.msgs[ch].length; MC.msgs[ch]=list;
+  const first=MC.firstLoad[ch]; MC.firstLoad[ch]=0; if(first) MC.seen[ch]=list.length;
+  const fresh=first?[]:list.slice(old).filter(m=>m.u!==myPid);
+  if(ch==="maf"&&fresh.length) buzz(80);
+  const acc=fresh.filter(m=>m.k==="acc"||m.k==="def").pop();
+  if(acc&&ch==="pub"){ MC.toast=acc; MC.toastAt=Date.now(); setTimeout(render,3600); }
+  if(O.chatOpen===ch) MC.seen[ch]=list.length;
+  render();
+  if(O.chatOpen===ch) setTimeout(()=>{ const b=document.getElementById("mcbody"); if(b) b.scrollTop=b.scrollHeight; },30);
+}
+function mcTabs(g){
+  const me=myIdx(), P=O.priv||{}, dead=me>=0&&g.al&&!g.al[me];
+  const t=[]; if(g.rmt) t.push(["pub","🏙️ المدينة"]);
+  if(P.role==="M"||dead) t.push(["maf","🔒 المافيا"]);
+  if(dead) t.push(["dead","👻 الأموات"]);
+  return t;
+}
+function mcCanWrite(g,ch){
+  const me=myIdx(), P=O.priv||{}, alive=me>=0&&g.al&&g.al[me];
+  if(ch==="pub") return alive&&g.rmt&&["day","vote","morning","verdict"].includes(g.ph);
+  if(ch==="maf") return alive&&P.role==="M";
+  if(ch==="dead") return me>=0&&!alive;
+  return false;
+}
+function mcSend(){
+  const g=O.g, ch=O.chatOpen, el=document.getElementById("mcin"); if(!g||!ch||!el) return;
+  const t=el.value.trim().slice(0,MC_MAX); if(!t||!mcCanWrite(g,ch)) return;
+  if(Date.now()-MC.last<MC_GAP) return; MC.last=Date.now();
+  el.value=""; const me=myIdx();
+  O.R.chatSend(ch,{u:myPid,n:g.pl[me]||"؟",t,ts:Date.now(),d:g.day||0}).catch(()=>{ el.value=t; O.err="ما انبعتت الرسالة، جرّب مرة ثانية."; render(); });
+}
+// الاتهامات السريعة: كل لاعب له اتهام واحد ودفاع واحد بكل نهار (والأحدث هو المحسوب)
+function mcAccuse(kind,t){
+  const g=O.g, me=myIdx(); if(!g||me<0||!g.al[me]||!O.R) return;
+  if(Date.now()-MC.last<MC_GAP) return; MC.last=Date.now();
+  const verb=kind==="acc"?"☝️ "+g.pl[me]+" شاكك في "+g.pl[t]:"🛡️ "+g.pl[me]+" بيدافع عن "+g.pl[t];
+  O.R.chatSend("pub",{u:myPid,n:g.pl[me],t:verb,k:kind,x:t,i:me,ts:Date.now(),d:g.day||0}).catch(()=>{});
+  O.accArm=null; render();
+}
+function mcCounts(g){
+  const last={}; (MC.msgs.pub||[]).forEach(m=>{ if((m.k==="acc"||m.k==="def")&&m.d===(g.day||0)) last[m.k+":"+m.i]=m.x; });
+  const acc={}, def={}; Object.entries(last).forEach(([k,x])=>{ const [kind,i]=k.split(":"); if(!g.al[+i]||!g.al[x]) return; (kind==="acc"?acc:def)[x]=((kind==="acc"?acc:def)[x]||0)+1; });
+  return {acc,def};
+}
+function mcBadges(g,i){
+  if(!g.rmt||!["day","vote"].includes(g.ph)) return "";
+  const c=MC.cnt||{acc:{},def:{}}; const a=c.acc[i]||0, d=c.def[i]||0;
+  return a||d?`<small class="mcb">${a?"☝️"+a:""}${a&&d?" ":""}${d?"🛡️"+d:""}</small>`:"";
+}
+// أزرار الاتهام السريع في النهار
+function mcAccuseHTML(g,me){
+  if(!g.rmt||me<0||!g.al[me]||!["day","vote"].includes(g.ph)) return "";
+  if(O.accArm){ const k=O.accArm;
+    return `<section class="card"><div class="eyebrow">${k==="acc"?"☝️ مين شاكك فيه؟":"🛡️ عن مين بتدافع؟"}</div>
+      ${mTargets(g,me,g.pl.map((_,i)=>i).filter(i=>g.al[i]&&i!==me),k==="acc"?"maccto":"mdefto",null)}
+      <div class="muted">بيطلع للكل، وإلك اتهام واحد ودفاع واحد بكل نهار (بتقدر تغيّرهم).</div><button class="btn ghost small" data-o="maccx">إلغاء</button></section>`; }
+  return `<div class="row mcacc"><button class="btn ghost small" data-o="maccarm" data-k="acc">☝️ أشك بـ…</button><button class="btn ghost small" data-o="maccarm" data-k="def">🛡️ أدافع عن…</button></div>`;
+}
+function mcToastHTML(){
+  if(!MC.toast||Date.now()-MC.toastAt>3500) return "";
+  return `<div class="mctoast" role="status">${esc(MC.toast.t)}</div>`;
+}
+function mcHTML(g,me){
+  if(me<0||g.ph==="lobby") return "";
+  const tabs=mcTabs(g), unread=tabs.reduce((a,[k])=>a+Math.max(0,(MC.msgs[k]||[]).length-(MC.seen[k]||0)),0);
+  const fab=`<button class="mcfab" data-o="mcopen" aria-label="الشات">💬${unread?`<span class="mcbadge">${unread>9?"9+":unread}</span>`:""}</button>`;
+  const pad=`<div style="height:76px"></div>`;
+  if(!O.chatOpen) return mcToastHTML()+pad+fab;
+  const ch=tabs.some(([k])=>k===O.chatOpen)?O.chatOpen:(tabs[0]||[])[0];
+  if(ch&&ch!==O.chatOpen){ O.chatOpen=ch; }
+  if(ch) MC.seen[ch]=(MC.msgs[ch]||[]).length;
+  const list=ch?(MC.msgs[ch]||[]):[], can=ch&&mcCanWrite(g,ch);
+  const lock=!ch?"":ch==="pub"&&!can?(g.al[me]?"😴 المدينة نايمة… الشات العلني بيفتح بالنهار.":"👻 الأموات ما بيحكوا بشات المدينة."):ch==="maf"&&!can?"👻 بتقرأ شات المافيا بس، ما بتقدر تكتب فيه.":"";
+  return `${mcToastHTML()}<div class="mcpanel" role="dialog" aria-label="الشات">
+    <div class="mchead">${tabs.map(([k,l])=>`<button class="mctab${k===ch?" on":""}" data-o="mctab" data-k="${k}">${l}${k!==ch&&(MC.msgs[k]||[]).length>(MC.seen[k]||0)?" •":""}</button>`).join("")}<button class="mcx" data-o="mcclose" aria-label="سكّر">✕</button></div>
+    <div class="mcbody" id="mcbody">${!ch?`<div class="muted mcempty">${g.rmt?"":"الشات العلني مقفل لأنكم قاعدين مع بعض، احكوا وجهاً لوجه 😄"}</div>`:list.length?list.map(m=>m.s?`<div class="mcsys">${esc(m.t)}</div>`:m.k?`<div class="mcsys acc">${esc(m.t)}</div>`:`<div class="mcm${m.u===myPid?" mine":""}"><b>${esc(m.n)}</b><span>${esc(m.t)}</span></div>`).join(""):`<div class="muted mcempty">${ch==="maf"?"🔒 هون بتحكوا بالسر وبتتفقوا. ما حدا غيركم بيشوف.":"ما في رسائل لسا."}</div>`}</div>
+    ${can?`<div class="mcin"><input id="mcin" data-keep maxlength="${MC_MAX}" placeholder="${ch==="maf"?"اكتب لزملائك بالسر…":"اكتب رسالة…"}" autocomplete="off"><button class="btn small" data-o="mcsend">إرسال</button></div>`:lock?`<div class="muted mclock">${lock}</div>`:""}
+  </div>`;
+}
+function mcClick(a,t){
+  if(a==="mcopen"){ const tabs=mcTabs(O.g); O.chatOpen=(tabs.find(([k])=>(MC.msgs[k]||[]).length>(MC.seen[k]||0))||tabs[0]||["none"])[0]; render(); setTimeout(()=>{const b=document.getElementById("mcbody"); if(b) b.scrollTop=b.scrollHeight;},30); return true; }
+  if(a==="mcclose"){ O.chatOpen=null; render(); return true; }
+  if(a==="mctab"){ O.chatOpen=t.dataset.k; render(); setTimeout(()=>{const b=document.getElementById("mcbody"); if(b) b.scrollTop=b.scrollHeight;},30); return true; }
+  if(a==="mcsend"){ mcSend(); return true; }
+  if(a==="maccarm"){ O.accArm=t.dataset.k; render(); return true; }
+  if(a==="maccx"){ O.accArm=null; render(); return true; }
+  if(a==="maccto"||a==="mdefto"){ mcAccuse(a==="maccto"?"acc":"def",+t.dataset.t); return true; }
+  return false;
 }
 
 // ================= 🔤 اسم، جماد، بلد =================
@@ -3196,6 +3478,8 @@ const settingsHTML=()=>{
   const tm=[[30,"30 ثانية"],[45,"45 ثانية"],[60,"دقيقة"],[0,"بدون وقت"]].map(([n,l])=>`<button class="chip" data-timer="${n}" aria-pressed="${S.timer===n}">${l}</button>`).join("");
   if(S.mode==="mafia") return `${modeChipsHTML(true)}<ol class="rules">${RULES.mafia}</ol>${helpBtn()}
     <div class="eyebrow">مدة النقاش في النهار</div><div class="stepper"><button class="chip" data-mdur="-1" ${S.mdur<=3?"disabled":""}>−</button><b>${S.mdur} دقائق</b><button class="chip" data-mdur="1" ${S.mdur>=15?"disabled":""}>+</button></div>
+    <div class="eyebrow">وين قاعدين؟</div><div class="chips"><button class="chip" data-mrem="0" aria-pressed="${!S.mremote}">📍 قاعدين مع بعض</button><button class="chip" data-mrem="1" aria-pressed="${!!S.mremote}">🌍 كل واحد بمكانه</button></div>
+    <div class="muted">${S.mremote?"🌍 النقاش بالنهار بيصير بشات المدينة داخل اللعبة، مع أزرار «أشك بـ» و«أدافع عن».":"📍 النقاش وجهاً لوجه."} وشات المافيا السري موجود بالحالتين.</div>
     <div class="muted">يمكن للمضيف إضافة دقائق أثناء النقاش حتى 15 دقيقة. تحتاج ${MIN_MAFIA} لاعبين على الأقل، وكل لاعب على جواله.</div>`;
   if(S.mode==="brr") return `${modeChipsHTML(true)}<ol class="rules">${RULES.brr}</ol>${helpBtn()}
     <div class="eyebrow">عدد الجولات</div><div class="chips">${rd}</div>${bCatChips()}<div class="muted">تحتاج ${BMIN} لاعبين على الأقل.</div>`;
